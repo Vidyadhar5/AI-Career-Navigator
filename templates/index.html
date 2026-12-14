@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f6">
+  <meta name="description" content="Discover your next career move with AI Career Navigator.">
+  <title>AI Career Navigator — Your Future Starts With AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Career Navigator home">
+        <span class="brand-mark"><i class="bi bi-stars"></i></span>
+        <span>career<span class="brand-accent">navigator</span><small>AI CAREER STUDIO</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><i class="bi bi-grid-1x2"></i><span>Overview</span></a>
+        <a class="nav-link" href="#resume"><i class="bi bi-file-earmark-person"></i><span>Resume analysis</span></a>
+        <a class="nav-link" href="#careers"><i class="bi bi-compass"></i><span>Career paths</span></a>
+        <a class="nav-link" href="#skills"><i class="bi bi-diagram-3"></i><span>Skill gaps</span></a>
+        <a class="nav-link" href="#roadmap"><i class="bi bi-signpost-split"></i><span>Learning roadmap</span></a>
+        <a class="nav-link" href="#interview"><i class="bi bi-chat-square-text"></i><span>Interview prep</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="agent-status"><span class="pulse-dot"></span><span><b>Career agents online</b><small>5 specialists ready</small></span><i class="bi bi-three-dots"></i></div>
+        <button id="resetButton" class="reset-button"><i class="bi bi-arrow-counterclockwise"></i> Start a new journey</button>
+        <div class="profile-mini"><span class="avatar">CN</span><span><b>Career Navigator</b><small>Student workspace</small></span><i class="bi bi-chevron-down"></i></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <i class="bi bi-chevron-right"></i> <b>Career dashboard</b></div>
+        <div class="top-actions"><span id="modeBadge" class="mode-badge"><span></span> Offline demo</span><button class="icon-button" aria-label="Notifications"><i class="bi bi-bell"></i></button><span class="avatar top-avatar">CN</span></div>
+      </header>
+      <section id="overview" class="hero section-anchor">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL CAREER AGENT</div>
+          <h1>Your Future<br>Starts With <span>AI.</span></h1>
+          <p>Turn what makes you <em>you</em> into a career you’ll love. Your AI team maps your strengths, uncovers your next move, and builds the plan to get you there.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#resume"><i class="bi bi-sparkles"></i> Discover your path <i class="bi bi-arrow-up-right"></i></a><span class="trust-note"><i class="bi bi-shield-check"></i> Private by design · no account needed</span></div>
+          <div class="hero-proof"><div class="proof-avatars"><span>✦</span><span>✦</span><span>✦</span></div><span><b>Built for your next chapter</b><small>Insights that move you forward</small></span></div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orb orb-one"></div><div class="orb orb-two"></div>
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="hero-core"><i class="bi bi-stars"></i></div>
+          <div class="float-card float-card-top"><span class="float-icon purple"><i class="bi bi-lightning-charge"></i></span><span><small>CAREER READINESS</small><b id="heroReadiness">— <small>to start</small></b></span><i class="bi bi-arrow-up-right"></i></div>
+          <div class="float-card float-card-bottom"><span class="float-icon blue"><i class="bi bi-bullseye"></i></span><span><small>YOUR NEXT MOVE</small><b id="heroNextMove">Discover your fit</b></span></div>
+          <div class="visual-caption">YOUR POTENTIAL, IN MOTION <i class="bi bi-arrow-up-right"></i></div>
+        </div>
+      </section>
+
+      <section class="section-block dashboard-section">
+        <div class="section-heading"><div><div class="eyebrow">YOUR DASHBOARD</div><h2>A clearer path, <span>starts here.</span></h2></div><span class="updated-label"><i class="bi bi-arrow-repeat"></i> <span id="updatedText">Waiting for your profile</span></span></div>
+        <div class="stats-grid">
+          <article class="stat-card readiness-card"><div class="stat-top"><span>CAREER READINESS</span><i class="bi bi-stars"></i></div><div class="readiness-wrap"><div class="readiness-ring" id="readinessRing"><div><b id="readinessValue">—</b><small>readiness</small></div></div><div class="readiness-copy"><b id="readinessLabel">Your story starts here</b><span id="readinessHint">Analyze a resume to reveal your career signal.</span></div></div><div class="stat-footer"><span><i class="bi bi-activity"></i> PROFILE SIGNAL</span><b id="readinessSignal">Not analyzed</b></div></article>
+          <article class="stat-card"><div class="stat-top"><span>SKILLS IDENTIFIED</span><i class="bi bi-braces-asterisk"></i></div><div class="stat-number" id="skillCount">—<small> skills</small></div><div id="skillChips" class="skill-chips"><span class="muted-chip">Your strengths will show here</span></div><div class="stat-footer"><span><i class="bi bi-stars"></i> STRENGTHS FOUND</span><b id="softSkillCount">— soft skills</b></div></article>
+          <article class="stat-card activity-card"><div class="stat-top"><span>AGENT ACTIVITY</span><span class="live-pill"><i></i> LIVE</span></div><div id="activityList" class="activity-list"><div class="activity-row"><span class="activity-icon"><i class="bi bi-robot"></i></span><span><b>Your agent team is ready</b><small>Upload a resume to begin</small></span><span class="activity-time">NOW</span></div></div><div class="stat-footer"><span><i class="bi bi-diagram-3"></i> ORCHESTRATION</span><b>5 agents</b></div></article>
+        </div>
+      </section>
+
+      <section id="resume" class="section-block section-anchor">
+        <div class="section-heading"><div><div class="eyebrow">01 — START WITH YOU</div><h2>Bring your story. <span>We’ll find the signal.</span></h2><p class="section-subtitle">A resume is a starting point, not the whole story. Add a few details so your agent team can make this personal.</p></div></div>
+        <div class="resume-layout">
+          <div class="glass-card upload-card">
+            <div class="card-title-row"><div><span class="card-kicker">RESUME ANALYZER AGENT</span><h3>Drop in your experience</h3></div><span class="agent-icon"><i class="bi bi-file-earmark-arrow-up"></i></span></div>
+            <label id="dropZone" class="drop-zone" for="resumeFile">
+              <input id="resumeFile" type="file" accept=".pdf,.txt,application/pdf,text/plain">
+              <span class="upload-icon"><i class="bi bi-cloud-arrow-up"></i></span>
+              <b id="uploadTitle">Drop your resume here</b><span id="uploadHint">or <u>browse files</u> to upload</span>
+              <small>PDF or TXT · Up to 5 MB</small>
+            </label>
+            <div class="upload-divider"><span>OR PASTE YOUR RESUME</span></div>
+            <textarea id="resumeText" class="resume-textarea" rows="4" placeholder="Paste your resume text here..."></textarea>
+            <div class="form-grid">
+              <label>Education<input id="educationInput" type="text" placeholder="e.g. BSc Computer Science"></label>
+              <label>What are you curious about?<input id="interestsInput" type="text" placeholder="e.g. AI, design, climate tech"></label>
+            </div>
+            <div class="form-footer"><span><i class="bi bi-lock"></i> Your resume stays in this session.</span><button id="analyzeButton" class="button button-primary"><i class="bi bi-stars"></i> Analyze my profile</button></div>
+            <div id="resumeError" class="inline-error" role="alert"></div>
+          </div>
+          <aside class="glass-card profile-card">
+            <div class="card-title-row"><div><span class="card-kicker">YOUR PROFILE SNAPSHOT</span><h3>What we see in you</h3></div><i class="bi bi-person-bounding-box profile-outline"></i></div>
+            <div id="profileEmpty" class="empty-state"><span class="empty-orbit"><i class="bi bi-stars"></i></span><b>Your story, thoughtfully understood.</b><p>We’ll identify your strengths, experience, and opportunities — then connect the dots to careers that fit.</p></div>
+            <div id="profileResult" class="profile-result hidden">
+              <div class="profile-meta"><span><i class="bi bi-mortarboard"></i> <b id="profileEducation">—</b></span><span><i class="bi bi-briefcase"></i> <b id="profileExperience">—</b></span></div>
+              <div class="profile-subhead">YOUR STRENGTHS</div><ul id="strengthList" class="insight-list"></ul>
+              <div class="profile-subhead">ROOM TO GROW</div><ul id="weaknessList" class="insight-list opportunity-list"></ul>
+              <div id="aiNote" class="ai-note hidden"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="careers" class="section-block section-anchor">
+        <div class="section-heading"><div><div class="eyebrow">02 — FIND YOUR DIRECTION</div><h2>Paths with <span>your name on them.</span></h2><p class="section-subtitle">Five possibilities, ranked by how your skills and interests line up. Choose one to make your plan personal.</p></div><span id="careerCount" class="result-count">AWAITING YOUR PROFILE</span></div>
+        <div id="careersGrid" class="careers-grid">
+          <div class="empty-wide"><i class="bi bi-compass"></i><span>Career paths will appear here after your profile analysis.</span></div>
+        </div>
+      </section>
+
+      <section id="skills" class="section-block section-anchor">
+        <div class="section-heading"><div><div class="eyebrow">03 — CLOSE THE GAP</div><h2>See your next <span>level up.</span></h2><p class="section-subtitle">A clear-eyed view of what you already bring, and the skills to focus on next.</p></div></div>
+        <div id="gapEmpty" class="empty-wide"><i class="bi bi-diagram-3"></i><span>Choose a career path to see your tailored skill map.</span></div>
+        <div id="gapContent" class="gap-layout hidden">
+          <article class="glass-card coverage-card"><div class="card-title-row"><div><span class="card-kicker">ROLE READINESS</span><h3 id="gapCareerTitle">Skill coverage</h3></div><span class="coverage-value" id="coverageValue">0%</span></div><div class="coverage-track"><span id="coverageBar"></span></div><p id="coverageSummary">Your skill map is ready.</p><div class="coverage-legend"><span><i class="legend-dot have"></i> On your resume</span><span><i class="legend-dot gap"></i> Opportunity to grow</span></div><div id="matchedSkills" class="matched-list"></div></article>
+          <article class="glass-card gap-list-card"><div class="card-title-row"><div><span class="card-kicker">YOUR LEARNING EDGE</span><h3>Skills to build</h3></div><i class="bi bi-lightning-charge gap-lightning"></i></div><div id="gapLevels" class="gap-levels"></div><button id="roadmapButton" class="button button-primary full-button"><i class="bi bi-signpost-split"></i> Build my 30-day plan</button></article>
+        </div>
+      </section>
+
+      <section id="roadmap" class="section-block section-anchor">
+        <div class="section-heading"><div><div class="eyebrow">04 — MAKE YOUR MOVE</div><h2>Thirty days. <span>Real momentum.</span></h2><p class="section-subtitle">A flexible month of focused daily action. Check off your progress as you go.</p></div><div id="roadmapProgress" class="roadmap-progress hidden"><b id="roadmapProgressValue">0%</b><span>COMPLETE</span></div></div>
+        <div id="roadmapEmpty" class="empty-wide"><i class="bi bi-calendar2-week"></i><span>Your personalized learning roadmap will show up here.</span></div>
+        <div id="roadmapWeeks" class="roadmap-weeks"></div>
+      </section>
+
+      <section id="interview" class="section-block section-anchor">
+        <div class="section-heading"><div><div class="eyebrow">05 — SHOW UP CONFIDENT</div><h2>Walk in <span>ready.</span></h2><p class="section-subtitle">Career-specific technical and human questions, thoughtful answer guidance, and a low-stakes mock interview.</p></div><button id="interviewButton" class="button button-secondary"><i class="bi bi-magic"></i> Generate prep</button></div>
+        <div id="interviewEmpty" class="empty-wide"><i class="bi bi-chat-square-heart"></i><span>Select a career to generate interview questions just for that role.</span></div>
+        <div id="interviewContent" class="interview-layout hidden"><div class="interview-list-wrap"><div class="interview-toolbar"><span id="interviewCount">10 QUESTIONS</span><button id="mockButton" class="text-button"><i class="bi bi-mic"></i> Start mock interview</button></div><div id="questionList" class="question-list"></div></div><aside class="glass-card mock-card"><span class="mock-orbit"><i class="bi bi-mic"></i></span><span class="card-kicker">PRACTICE MODE</span><h3>Find your voice.</h3><p id="mockPrompt">Start a mock interview to practice answering one question in your own words.</p><div id="mockProgress" class="mock-progress hidden"></div><textarea id="mockAnswer" rows="4" placeholder="Take a breath, then write what you'd say..."></textarea><button id="submitMock" class="button button-primary full-button" disabled>Submit answer <i class="bi bi-arrow-right"></i></button><div id="mockFeedback" class="mock-feedback hidden"></div></aside></div>
+      </section>
+      <footer class="footer"><a class="brand footer-brand" href="#overview"><span class="brand-mark"><i class="bi bi-stars"></i></span><span>career<span class="brand-accent">navigator</span></span></a><span>Built for the future you're creating. <i class="bi bi-heart-fill"></i></span><span>AI Career Navigator · Student project</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</body>
+</html>

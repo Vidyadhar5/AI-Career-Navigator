@@ -1,0 +1,667 @@
+:root {
+  --bg: #f5f5f6;
+  --panel: #ffffff;
+  --panel-2: #f0f0f2;
+  --line: rgba(57, 57, 67, .12);
+  --text: #25252c;
+  --muted: #656570;
+  --faint: #85858e;
+  --purple: #d43b45;
+  --violet: #bd2835;
+  --blue: #e35b63;
+  --cyan: #bd2835;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse at 70% 0%, rgba(212, 59, 69, .075), transparent 30%);
+}
+
+.sidebar {
+  background: #e9e9eb;
+  border-right-color: #dedee1;
+}
+
+.brand-mark {
+  background: linear-gradient(145deg, #ed6870, #bd2835);
+  box-shadow: 0 5px 18px rgba(189, 40, 53, .2);
+}
+
+.brand-accent,
+.brand-footer .brand-accent {
+  color: #bd2835;
+}
+
+.brand small,
+.side-label {
+  color: #777780;
+}
+
+.nav-link {
+  color: #60606a;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #ad2632;
+  background: rgba(212, 59, 69, .1);
+  box-shadow: inset 3px 0 #d43b45;
+}
+
+.agent-status {
+  background: rgba(255, 255, 255, .55);
+  border-color: #d9d9dd;
+}
+
+.agent-status b,
+.profile-mini b {
+  color: #34343b;
+}
+
+.agent-status small,
+.profile-mini small {
+  color: #74747e;
+}
+
+.reset-button {
+  color: #5f5f69;
+}
+
+.reset-button:hover {
+  color: #b52e39;
+}
+
+.profile-mini {
+  border-top-color: #d7d7db;
+}
+
+.avatar {
+  background: linear-gradient(135deg, #f1b5b8, #d65b63);
+  color: #78212a;
+}
+
+.topbar {
+  border-bottom-color: #e2e2e5;
+}
+
+.breadcrumb {
+  color: #777780;
+}
+
+.breadcrumb b {
+  color: #34343b;
+}
+
+.icon-button {
+  color: #666670;
+}
+
+.hero h1 span,
+.section-heading h2 span {
+  background: linear-gradient(100deg, #c52e3a 15%, #eb6970);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero-copy > p,
+.trust-note,
+.hero-proof small {
+  color: #686873;
+}
+
+.hero-proof b {
+  color: #35353d;
+}
+
+.proof-avatars span {
+  border-color: var(--bg);
+  background: #f1d8da;
+  color: #ad303a;
+}
+
+.proof-avatars span:nth-child(2) {
+  background: #e7e7e9;
+  color: #565660;
+}
+
+.proof-avatars span:nth-child(3) {
+  background: #f5e1e2;
+  color: #bb3d46;
+}
+
+.button-primary {
+  background: linear-gradient(110deg, #e0525c, #bd2835);
+  box-shadow: 0 6px 18px rgba(189, 40, 53, .18);
+}
+
+.button-primary:hover {
+  box-shadow: 0 8px 24px rgba(189, 40, 53, .3);
+}
+
+.button-secondary {
+  background: #fff;
+  border-color: #dedee2;
+  color: #4a4a54;
+}
+
+.hero-core {
+  color: #bf303c;
+  background: linear-gradient(145deg, #fff, #f6e8e9);
+  border-color: rgba(189, 40, 53, .24);
+  box-shadow: 0 0 55px rgba(212, 59, 69, .16), inset 0 0 25px rgba(212, 59, 69, .06);
+}
+
+.orbit {
+  border-color: rgba(189, 40, 53, .14);
+}
+
+.orb-one {
+  background: #e65d66;
+  opacity: .13;
+}
+
+.orb-two {
+  background: #bfc0c6;
+  opacity: .2;
+}
+
+.float-card {
+  background: rgba(255, 255, 255, .94);
+  border-color: #e3e3e6;
+  box-shadow: 0 12px 30px rgba(33, 33, 42, .1);
+}
+
+.float-card small,
+.visual-caption {
+  color: #767680;
+}
+
+.float-card b {
+  color: #303038;
+}
+
+.float-icon.purple,
+.float-icon.blue {
+  background: #f8e9ea;
+  color: #c0323e;
+}
+
+.visual-caption i,
+.eyebrow {
+  color: #b62d39;
+}
+
+.eyebrow-line {
+  background: #d43b45;
+}
+
+.section-heading h2 {
+  color: #292930;
+}
+
+.section-subtitle,
+.updated-label,
+.result-count {
+  color: #74747e;
+}
+
+.stat-card,
+.glass-card,
+.career-card,
+.week-card,
+.question-card {
+  background: #fff;
+  border-color: #e4e4e7;
+  box-shadow: 0 4px 14px rgba(33, 33, 42, .035);
+}
+
+.stat-top,
+.card-kicker {
+  color: #73737d;
+}
+
+.stat-top > i,
+.agent-icon,
+.profile-outline {
+  color: #c63743;
+}
+
+.agent-icon {
+  background: #faebec;
+}
+
+.readiness-ring {
+  background: conic-gradient(#d43b45 0deg, #e8e8eb 0deg);
+}
+
+.readiness-ring:before {
+  background: #fff;
+}
+
+.readiness-ring b,
+.readiness-copy b,
+.stat-number,
+.card-title-row h3,
+.mock-card h3 {
+  color: #303038;
+}
+
+.readiness-ring small,
+.readiness-copy span,
+.stat-number small {
+  color: #777780;
+}
+
+.stat-footer {
+  border-top-color: #ededee;
+  color: #7b7b85;
+}
+
+.stat-footer i,
+.updated-label i {
+  color: #c63743;
+}
+
+.stat-footer b {
+  color: #53535d;
+}
+
+.skill-chip {
+  border-color: #f0d7d9;
+  color: #a92c37;
+  background: #fcf1f2;
+}
+
+.muted-chip {
+  border-color: #e5e5e8;
+  color: #777780;
+  background: #f4f4f5;
+}
+
+.activity-row b {
+  color: #3f3f47;
+}
+
+.activity-row small,
+.activity-time {
+  color: #777780;
+}
+
+.activity-icon {
+  background: #faebec;
+  color: #bd303b;
+}
+
+.drop-zone {
+  border-color: #e2aeb2;
+  background: linear-gradient(135deg, #fff7f7, #fff);
+}
+
+.drop-zone:hover,
+.drop-zone.dragover {
+  border-color: #c63743;
+  background: #fff1f2;
+}
+
+.upload-icon {
+  background: #fae9ea;
+  color: #bd303b;
+}
+
+.drop-zone b {
+  color: #34343b;
+}
+
+.drop-zone span:not(.upload-icon),
+.form-grid label,
+.form-footer > span {
+  color: #73737d;
+}
+
+.drop-zone small,
+.upload-divider {
+  color: #85858e;
+}
+
+.upload-divider:before,
+.upload-divider:after {
+  background: #e8e8eb;
+}
+
+.resume-textarea,
+.mock-card textarea,
+.form-grid input {
+  background: #fafafb;
+  border-color: #dedee2;
+  color: #303038;
+}
+
+.resume-textarea::placeholder,
+.form-grid input::placeholder,
+.mock-card textarea::placeholder {
+  color: #92929b;
+}
+
+.resume-textarea:focus,
+.form-grid input:focus,
+.mock-card textarea:focus {
+  border-color: #d34a54;
+  box-shadow: 0 0 0 3px rgba(212, 59, 69, .08);
+}
+
+.empty-state > b {
+  color: #3b3b44;
+}
+
+.empty-state p,
+.profile-meta,
+.insight-list li {
+  color: #686873;
+}
+
+.profile-meta {
+  border-bottom-color: #e9e9ec;
+}
+
+.profile-meta i,
+.profile-subhead {
+  color: #bd303b;
+}
+
+.profile-meta b {
+  color: #41414a;
+}
+
+.insight-list li:before {
+  background: #d64b55;
+}
+
+.opportunity-list li:before {
+  background: #9a9aa3;
+}
+
+.ai-note {
+  background: #fff4f4;
+  border-left-color: #d43b45;
+  color: #7f3037;
+}
+
+.career-card:hover,
+.career-card.selected {
+  border-color: #d8757b;
+  box-shadow: 0 9px 22px rgba(189, 40, 53, .1);
+}
+
+.career-icon {
+  background: #fae9ea;
+  color: #bd303b;
+}
+
+.career-category,
+.career-match {
+  color: #797982;
+}
+
+.career-card h3,
+.career-select {
+  color: #34343b;
+}
+
+.career-card p {
+  color: #6d6d77;
+}
+
+.career-match b {
+  color: #a52c36;
+}
+
+.match-track {
+  background: #ededf0;
+}
+
+.match-track span {
+  background: linear-gradient(90deg, #c93642, #ed777d);
+}
+
+.career-select {
+  color: #b42d38;
+}
+
+.career-selected-label {
+  background: #f9e9ea;
+  color: #a92b36;
+}
+
+.empty-wide {
+  border-color: #dcdce1;
+  color: #70707a;
+  background: rgba(255, 255, 255, .6);
+}
+
+.empty-wide i {
+  color: #c13742;
+}
+
+.coverage-value {
+  color: #bd303b;
+}
+
+.coverage-track {
+  background: #e9e9ed;
+}
+
+.coverage-track span {
+  background: linear-gradient(90deg, #c93642, #e86c74);
+}
+
+.coverage-card > p,
+.coverage-legend,
+.level-label {
+  color: #6c6c76;
+}
+
+.legend-dot.have {
+  background: #55a982;
+}
+
+.legend-dot.gap {
+  background: #d43b45;
+}
+
+.matched-pill {
+  background: #edf7f1;
+  color: #347b58;
+  border-color: #d6ecdf;
+}
+
+.gap-lightning {
+  color: #c63743;
+}
+
+.gap-pill {
+  background: #fbebec;
+  border-color: #f0d5d7;
+  color: #a92c37;
+}
+
+.no-gaps {
+  color: #42865f;
+}
+
+.roadmap-progress {
+  border-color: #e1e1e5;
+  background: #fff;
+}
+
+.roadmap-progress b {
+  color: #38835c;
+}
+
+.roadmap-progress span {
+  color: #777780;
+}
+
+.week-header {
+  border-bottom-color: #ededf0;
+}
+
+.week-number {
+  background: #fae9ea;
+  color: #b52c38;
+}
+
+.week-header h3 {
+  color: #33333b;
+}
+
+.week-header p {
+  color: #73737d;
+}
+
+.week-project {
+  background: #fbf0f1;
+  color: #74434a;
+}
+
+.week-project i {
+  color: #be3540;
+}
+
+.task-row {
+  color: #53535d;
+}
+
+.task-row input {
+  background: #fff;
+  border-color: #c8c8ce;
+}
+
+.task-row input:checked {
+  background: #ca3a45;
+  border-color: #ca3a45;
+}
+
+.task-row.done span {
+  color: #8a8a93;
+}
+
+.interview-toolbar {
+  color: #73737d;
+}
+
+.text-button {
+  color: #b42d38;
+}
+
+.question-card {
+  background: #fff;
+}
+
+.question-num {
+  color: #bd303b;
+}
+
+.question-type {
+  background: #fae9ea;
+  color: #a92c37;
+}
+
+.question-top button {
+  color: #70707a;
+}
+
+.question-text {
+  color: #36363e;
+}
+
+.answer-box {
+  border-top-color: #ededf0;
+  color: #60606a;
+}
+
+.answer-box b {
+  color: #b52f3a;
+}
+
+.mock-orbit {
+  color: #bd303b;
+  border-color: rgba(189, 40, 53, .25);
+}
+
+.mock-card > p,
+.mock-progress {
+  color: #70707a;
+}
+
+.footer {
+  border-top-color: #e1e1e5;
+  color: #777780;
+}
+
+.footer-brand {
+  color: #303038;
+}
+
+.footer > span i {
+  color: #c63743;
+}
+
+.toast {
+  background: #33333b;
+  border-color: #55555f;
+  color: #fff;
+}
+
+.toast.error {
+  background: #fff1f2;
+  border-color: #e7a9ae;
+  color: #9d2833;
+}
+
+.nav-link,
+.button,
+.career-card,
+.stat-card,
+.glass-card,
+.week-card,
+.question-card,
+.task-row input,
+.icon-button,
+.text-button {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.career-card:hover,
+.stat-card:hover,
+.glass-card:hover,
+.week-card:hover,
+.question-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(38, 38, 47, .09);
+}
+
+.nav-link:hover {
+  transform: translateX(3px);
+}
+
+.button:hover,
+.text-button:hover,
+.icon-button:hover {
+  filter: brightness(.96);
+}
+
+.task-row:hover {
+  color: #a92c37;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
